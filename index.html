@@ -327,11 +327,22 @@ footer img{width:195px!important;height:195px!important}
 .drawer a{padding:10px 4px!important;font-size:16.5px!important}
 @media(max-width:760px){.ai-photo-wrap{max-width:250px}.ai-photo-wrap .ai-logo{width:68px!important;height:68px!important;inset-inline-end:-10px;bottom:8px}.drawer .panel{width:min(292px,74vw)!important;max-width:74vw!important}}
 @media(max-width:420px){.drawer .panel{width:74vw!important;max-width:74vw!important;padding-inline:15px!important}.drawer .brand{font-size:17px!important}.drawer .brand img{width:52px!important;height:52px!important;flex-basis:52px!important}}
+
+/* Mobile collapsible quick navigation */
+.quick-menu-toggle{display:none}
+@media(max-width:760px){
+ .quick-menu-toggle{display:flex!important;width:100%;align-items:center;justify-content:center;gap:8px;margin:2px 0 8px;padding:9px 14px;border:1px solid #c9a84c;border-radius:999px;background:#0a2140;color:#f3d67b;font:inherit;font-weight:900;cursor:pointer}
+ .quick-menu-toggle .quick-arrow{display:inline-block;font-size:20px;line-height:1;transition:transform .25s ease}
+ .quick-menu-toggle[aria-expanded="true"] .quick-arrow{transform:rotate(180deg)}
+ nav.quick{display:grid!important;max-height:0!important;opacity:0!important;visibility:hidden!important;overflow:hidden!important;padding-top:0!important;padding-bottom:0!important;margin:0!important;transform:translateY(-6px);transition:max-height .35s ease,opacity .25s ease,transform .25s ease,padding .25s ease,visibility .25s}
+ nav.quick.mobile-open{max-height:420px!important;opacity:1!important;visibility:visible!important;padding-top:10px!important;padding-bottom:10px!important;transform:none}
+}
 </style></head><body>
 <header><div class="wrap"><div class="top">
 <a class="brand" href="#home"><img src="" data-qhsse-logo="1" width="1600" height="1600" alt="شعار QHSSE"><span class="bt"><span class="brand-name">الداعم المهني <bdi class="brand-code" dir="ltr">QHSSE</bdi></span></span></a>
 <div class="actions"><button onclick="toggleLang()" id="langBtn">EN 🌐</button><button onclick="openLogin()" id="authBtn">تسجيل الدخول</button><a class="btn gold" href="#links" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</a><button onclick="openDrawer()" data-ar="القائمة ☰" data-en="Menu ☰">☰ القائمة</button></div>
 </div>
+<button type="button" class="quick-menu-toggle" id="quickMenuToggle" aria-controls="menu" aria-expanded="false" onclick="toggleQuickMenu()"><span>القائمة</span><span class="quick-arrow" aria-hidden="true">⌄</span></button>
 <nav class="quick" id="menu"><a href="#home">الرئيسية</a><a href="#sectors">القطاعات</a><a href="#templates">النماذج</a><a href="#tools">الأدوات</a><a href="#standards">المعايير العالمية</a><a href="#careers">المسارات المهنية</a><a href="#search" onclick="openSearch();return false">ابحث في المنصة</a><a href="#ai">KUSAI AI</a><a href="#learning">التعلم</a><a href="#academy">أكاديمية الداعم المهني</a><a href="#books">الكتب</a><a href="#questions">الأسئلة</a><a href="#about">عن المهندس</a><a href="#links">روابطنا</a></nav>
 </div></header>
 <div class="drawer" id="drawer" onclick="if(event.target===this)closeDrawer()"><div class="panel"><button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="إغلاق القائمة">إغلاق القائمة ✕</button>
@@ -397,6 +408,7 @@ footer img{width:195px!important;height:195px!important}
 <dialog id="login"><div class="auth-box" id="authBox"></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+function toggleQuickMenu(){const n=document.getElementById('menu'),b=document.getElementById('quickMenuToggle');const open=n.classList.toggle('mobile-open');b.setAttribute('aria-expanded',open?'true':'false');b.querySelector('span').textContent=document.documentElement.lang==='en'?(open?'Hide menu':'Menu'):(open?'إخفاء القائمة':'القائمة')}
 function openDrawer(){document.getElementById('drawer').classList.add('open')}
 function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
 function openLogin(view){if(authUser&&!view){document.getElementById('account').scrollIntoView({behavior:'smooth'});return}authView=view||'login';renderAuth();const d=document.getElementById('login');if(!d.open)d.showModal()}
