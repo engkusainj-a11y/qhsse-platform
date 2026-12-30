@@ -1000,7 +1000,7 @@ function replyDeep(q,forcedLang){
   if(/عاصمة السعودية|capital of saudi/.test(n))return ar?'عاصمة المملكة العربية السعودية هي الرياض.':'The capital of Saudi Arabia is Riyadh.';
   const math=n.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x×])\s*(-?\d+(?:\.\d+)?)$/);
   if(math){const a=+math[1],b=+math[3],op=math[2];const r=op==='+'?a+b:op==='-'?a-b:(op==='/'?a/b:a*b);return String(r)}
-  return platformAnswer(q);
+  if(/مؤسس|موسس|أسس|اسس|صاحب المنصة|مالك المنصة|founder|founded|who owns/.test(n))return ar?'مؤسس المنصة هو المهندس قصي نجار Eng. KUSAI NAJJAR | QHSSE، مؤسس منصة الداعم المهني QHSSE للجودة والصحة والسلامة والأمن والبيئة، ولا علاقة لها بمنصة مدرستي.':'The founder of the platform is Eng. KUSAI NAJJAR | QHSSE, founder of the QHSSE professional support platform for quality, health, safety, security and environment.';return platformAnswer(q);
  }
  const oldReplyDeep=window.replyDeep;
  window.replyDeep=function(q,forcedLang){
@@ -1023,7 +1023,7 @@ function replyDeep(q,forcedLang){
   const lang=aiLangSel==='auto'?detectLang(q):aiLangSel; const chat=document.getElementById('chat'); chat.dir=aiDir(lang); chat.lang=lang;
   addMsgH(q,'me');
   let a=window.replyDeep(q,lang);
-  if(!a){try{a=await wiki(q)}catch(e){a=isAr(q)?'سؤالك وصلني. اكتب لي تفاصيل أكثر أو أعد صياغته بكلمات أبسط، وسأجيبك مباشرة. وإذا كان عن QHSSE أو الكتب أو الدورات أو المنصة فحدّد القطاع أو الموضوع لأعطيك جوابًا عمليًا مفصلًا.':'I received your question. Please add a little more detail or rephrase it simply and I will answer directly. For QHSSE, books, courses, or the platform, name the sector or topic for a detailed practical answer.'}}
+  if(!a&&/المنصة|مؤسس|موسس|قصي|kusai|qhsse|founder|platform/i.test(q)){a=isAr(q)?'مؤسس المنصة هو المهندس قصي نجار Eng. KUSAI NAJJAR | QHSSE، مؤسس منصة الداعم المهني QHSSE، ولا علاقة لها بمنصة مدرستي. لا أملك معلومة موثقة أخرى عن هذا السؤال، ولن أخترع إجابة.':'The founder of the platform is Eng. KUSAI NAJJAR | QHSSE. I do not have other verified information about this question and will not invent an answer.'}if(!a){try{a=await wiki(q)}catch(e){a=isAr(q)?'سؤالك وصلني. اكتب لي تفاصيل أكثر أو أعد صياغته بكلمات أبسط، وسأجيبك مباشرة. وإذا كان عن QHSSE أو الكتب أو الدورات أو المنصة فحدّد القطاع أو الموضوع لأعطيك جوابًا عمليًا مفصلًا.':'I received your question. Please add a little more detail or rephrase it simply and I will answer directly. For QHSSE, books, courses, or the platform, name the sector or topic for a detailed practical answer.'}}
   addMsgH(a,'bot');
  };
 })();
