@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://engkusainj-a11y.github.io/qhsse-platform/sitemap.xml
