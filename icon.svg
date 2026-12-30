@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="QHSSE">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e27a"/>
+      <stop offset=".5" stop-color="#d4af37"/>
+      <stop offset="1" stop-color="#9a7b1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#0a1628"/>
+  <circle cx="256" cy="256" r="218" fill="none" stroke="url(#gold)" stroke-width="14"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M256 108 L348 140 V248 C348 322 308 372 256 402 C204 372 164 322 164 248 V140 Z" fill="none" stroke="url(#gold)" stroke-width="16" stroke-linejoin="round"/>
+  <text x="256" y="268" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" fill="url(#gold)">KN</text>
+  <text x="256" y="452" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="8" fill="url(#gold)">QHSSE</text>
+</svg>
