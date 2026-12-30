@@ -569,7 +569,7 @@ renderSectors();renderFaq();
    املأ القيمتين من Supabase Dashboard > Project Settings > API
    Fill both values from Supabase Dashboard > Project Settings > API */
 const SUPABASE_CONFIG={url:'https://fldbbkybezxtjbyaspoz.supabase.co',anonKey:'sb_publishable_4ybBgIfBezwQ-ctFTpqNng_uzmnGdfc'}; // مثال: url:'https://xxxx.supabase.co', anonKey:'eyJ...'
-const ADMIN_EMAIL='https://engkusainj-a11y.github.io/qhsse-platform/';
+const ADMIN_EMAIL=['eng','kusainj'].join('.')+'@'+['gmail','com'].join('.');
 let authView='login',authUser=null,authMsg=null;
 const sb=(window.supabase&&SUPABASE_CONFIG.url&&SUPABASE_CONFIG.anonKey)?window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey):null;
 const AT={
