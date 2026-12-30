@@ -1,0 +1,23 @@
+{
+  "name": "الداعم المهني QHSSE",
+  "short_name": "QHSSE",
+  "description": "منصة وأكاديمية الداعم المهني QHSSE للجودة والصحة والسلامة والأمن والبيئة",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "أكاديمية الداعم المهني", "url": "./#academy", "icons": [{ "src": "icon.svg", "sizes": "192x192" }] },
+    { "name": "التحقق من الشهادة", "url": "./#certificate-verify", "icons": [{ "src": "icon.svg", "sizes": "192x192" }] }
+  ]
+}
