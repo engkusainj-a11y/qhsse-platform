@@ -829,8 +829,8 @@ const FALLBACK={
  tr:'İyi bir soru. QHSSE uzmanı olarak her zaman şuradan başlarım: tehlike ve geçerli yasal/standart gereklilik, 5x5 risk değerlendirmesi, öncelik sırasına göre kontroller, ilgili kişilerin eğitimi, sonra göstergeyle ölçüm ve periyodik gözden geçirme. Sektörü veya faaliyeti yazın (inşaat, fabrika, hastane, güvenlik...), size adım adım sorumlu ve takip tarihli ayrıntılı plan vereyim.'};
 function replyDeep(q){
  const lang=detectLang(q),list=lang==='ar'?answers:lang==='tr'?answersTr:answersEn;
- for(const [re,a] of list)if(re.test(q))return a+DEEP[lang];
- return FALLBACK[lang];
+ for(const [re,a] of list)if(re.test(q))return a+(DEEP[lang]||DEEP.en);
+ return FALLBACK[lang]||FALLBACK.en;
 }
 let chatHistory=[];try{chatHistory=JSON.parse(localStorage.getItem('kusaiHistory')||'[]')}catch(e){chatHistory=[]}
 function saveHistory(){try{localStorage.setItem('kusaiHistory',JSON.stringify(chatHistory.slice(-30)))}catch(e){}}
@@ -960,10 +960,10 @@ function replyDeep(q,forcedLang){
  const lang=forcedLang||detectLang(q);
  if(lang==='ar'||lang==='en'||lang==='tr'){
    const list=lang==='ar'?answers:lang==='tr'?answersTr:answersEn;
-   for(const [re,a] of list)if(re.test(q))return a+DEEP[lang];
-   return FALLBACK[lang];
+   for(const [re,a] of list)if(re.test(q))return a+(DEEP[lang]||DEEP.en);
+   return FALLBACK[lang]||FALLBACK.en;
  }
- return WORLD[lang]||WORLD.en;
+ return WORLD[lang]||FALLBACK.en;
 }
 </script>
 <script id="academy-pro-script">
@@ -1002,7 +1002,7 @@ function replyDeep(q,forcedLang){
    document.querySelectorAll('#courseList .course-card').forEach(card=>{
      if(!card.dataset.titleAr)card.dataset.titleAr=(card.querySelector('h3')?.textContent||'').trim();const title=card.dataset.titleAr;const meta=COURSE_META[title];if(!meta)return;
      card.dataset.status=meta.status;card.dataset.category=meta.cat;card.dataset.search=(title+' '+(EN_TITLES[title]||'')+' '+catLabel(meta.cat)).toLowerCase();
-     const badge=card.querySelector('.course-badge');if(badge){badge.textContent=statusLabel(meta.status);badge.classList.toggle('muted',meta.status!=='available')}
+     let badge=card.querySelector('.course-badge');if(!badge){badge=document.createElement('span');badge.className='course-badge';card.prepend(badge)}badge.textContent=statusLabel(meta.status);badge.classList.toggle('muted',meta.status!=='available')
      let box=card.querySelector('.course-meta');if(!box){box=document.createElement('div');box.className='course-meta';card.querySelector('p')?.after(box)}
      box.innerHTML='<span>'+esc(catLabel(meta.cat))+'</span><span>'+esc(meta.level[en?1:0])+'</span><span>'+esc(meta.duration[en?1:0])+'</span><span>'+T('12 درسًا','12 lessons')+'</span>';
      let actions=card.querySelector('.course-actions');if(!actions){actions=document.createElement('div');actions.className='course-actions';card.appendChild(actions)}
@@ -1175,13 +1175,14 @@ function replyDeep(q,forcedLang){
   const grid=document.getElementById('courseGrid');if(!grid)return;grid.innerHTML='';
   COURSES.forEach((course,idx)=>{
    const card=document.createElement('article');card.className='course-card'+(idx===0?' featured':'');card.dataset.courseId=course.id;card.dataset.titleAr=course.titleAr;
-   card.innerHTML='<span class="course-badge">'+T('متاحة الآن','Available now')+'</span><h3></h3><p></p><p class="course-progress" id="progress-'+course.id+'"></p><button class="btn gold" type="button">'+T('افتح تفاصيل الدورة','Open course details')+'</button>';
+   const field=course.id==='quality'?T('الجودة','Quality'):T('الصحة والسلامة','Health & safety');const level=course.id==='basics'?T('تأسيسي','Foundation'):T('متوسط','Intermediate');
+   card.innerHTML='<span class="course-badge">'+T('متاحة الآن','Available now')+'</span><h3></h3><p></p><div class="course-meta"><span>'+field+'</span><span>'+level+'</span><span>'+T('12 درسًا مضمّنًا','12 embedded lessons')+'</span><span>'+T('12 درسًا','12 lessons')+'</span></div><p class="course-progress" id="progress-'+course.id+'"></p><button class="btn gold" type="button">'+T('افتح تفاصيل الدورة','Open course details')+'</button>';
    card.querySelector('h3').textContent=course.title[en?1:0];card.querySelector('p').textContent=course.desc[en?1:0];
    card.querySelector('button').addEventListener('click',()=>openCourseDetails(course.id));grid.appendChild(card);
   });
   PLANNED_COURSES.forEach(([ar,enTitle])=>{
    const card=document.createElement('article');card.className='course-card';card.dataset.titleAr=ar;
-   card.innerHTML='<span class="course-badge muted">'+T('قيد الإعداد','In preparation')+'</span><h3></h3><p>'+T('دورة فيديو من 12 درسًا على يوتيوب، تُفتح بعد تجهيز دروسها وفحصها.','A 12-lesson YouTube video course that will open after its lessons are prepared and checked.')+'</p><button class="btn" type="button">'+T('تفاصيل الدورة','Course details')+'</button>';
+   card.innerHTML='<span class="course-badge muted">'+T('قيد الإعداد','In preparation')+'</span><h3></h3><p>'+T('دورة فيديو من 12 درسًا على يوتيوب، تُفتح بعد تجهيز دروسها وفحصها.','A 12-lesson YouTube video course that will open after its lessons are prepared and checked.')+'</p><div class="course-meta"><span>'+T('12 درسًا مخططًا','12 planned lessons')+'</span></div><button class="btn" type="button">'+T('تفاصيل الدورة','Course details')+'</button>';
    card.querySelector('h3').textContent=en?enTitle:ar;card.querySelector('button').addEventListener('click',()=>openCourseDetails('planned',ar));grid.appendChild(card);
   });
  }
@@ -1241,7 +1242,7 @@ function replyDeep(q,forcedLang){
  window.continueCourse=function(id){const course=courseById(id);openCourseDetails(course.id);setTimeout(()=>{const n=nextLesson(course.id);if(n>12){const target=document.getElementById(course.id==='basics'?'examPanel':'courseCompletionPanel');if(target)target.scrollIntoView({behavior:'smooth'});return}const card=document.querySelector('[data-course="'+course.id+'"][data-lesson="'+n+'"]');if(card)card.scrollIntoView({behavior:'smooth',block:'center'})},250)};
  window.continueCurrentCourse=function(){window.continueCourse(currentCourseId)};
  window.onYouTubeIframeAPIReady=function(){apiReady=true;document.querySelectorAll('#courseLessons iframe').forEach(initPlayer);refresh()};
- renderChrome();renderCards();renderCourseDetails(courseById(currentCourseId));
+ renderChrome();renderCards();if(window.renderAcademyPro)window.renderAcademyPro();renderCourseDetails(courseById(currentCourseId));
  const Q=[
  ['ما أبعاد QHSSE الخمسة؟',['الجودة والصحة والسلامة والأمن والبيئة','المبيعات والتسويق والإنتاج والمخزون والشحن','التوظيف والرواتب والإجازات والتقييم والترقية'],0],
  ['أول خطوة عملية في تقييم المخاطر؟',['شراء معدات حماية','تحديد الخطر ومن قد يتضرر','كتابة تقرير نهائي'],1],
@@ -1345,7 +1346,7 @@ function replyDeep(q,forcedLang){
   const quick=instant(q); if(quick)return quick;
   const lang=forcedLang||detectLang(q);
   const list=lang==='ar'?answers:lang==='tr'?answersTr:answersEn;
-  for(const [re,a] of list)if(re.test(q))return a+DEEP[lang];
+  for(const [re,a] of list)if(re.test(q))return a+(DEEP[lang]||DEEP.en);
   return null;
  };
  async function wiki(q){
