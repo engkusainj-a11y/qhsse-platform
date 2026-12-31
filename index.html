@@ -681,10 +681,12 @@ async function loadDashboardData(isAdmin){
     else{const total=prog.data.length,done=prog.data.filter(r=>r.completed).length,pct=total?Math.round(done/total*100):0;
       const bar=document.getElementById('dashBar');if(bar)bar.style.width=pct+'%';
       set('dashProgress',total?(done+' / '+total+' — '+pct+'%'):at('noData'))}
-    const cert=await sb.from('certificates').select('title,issued_at').eq('user_id',authUser.id);
-    set('dashCerts',cert.error?at('notSetup'):(cert.data.length?cert.data.map(r=>r.title).join('، '):at('noData')));
+    const cert=await sb.from('certificates').select('title,course_title,certificate_number,language,score,total,issued_at,status').eq('user_id',authUser.id).order('issued_at',{ascending:false});
+    set('dashCerts',cert.error?at('notSetup'):(cert.data.length?cert.data.map(r=>(r.course_title||r.title)+' — '+(r.certificate_number||'')+' ('+(r.language||'ar')+')').join('، '):at('noData')));window.__myCerts=cert.data||[];
     if(isAdmin){const prof=await sb.from('profiles').select('id',{count:'exact',head:true});
-      set('dashAdmin',prof.error?at('notSetup'):(at('members')+': '+(prof.count??0)))}
+      const arch=await sb.from('certificates').select('certificate_number,holder_name,course_id,course_title,language,score,total,issued_at,status').order('issued_at',{ascending:false}).limit(200);
+      window.__certArchive=arch.data||[];
+      const el=document.getElementById('dashAdmin');if(el)el.innerHTML=(prof.error?at('notSetup'):(at('members')+': '+(prof.count??0)))+'<br><b>'+(en?'Certificate archive':'أرشيف الشهادات الصادرة')+': '+(arch.data?arch.data.length:0)+'</b>'+(arch.data&&arch.data.length?'<div style="max-height:260px;overflow:auto;text-align:start">'+arch.data.map(c=>'<div dir="auto">'+esc(c.holder_name||'—')+' — '+esc(c.course_title||c.course_id||'')+'<br><span dir="ltr">'+esc(c.certificate_number||'')+'</span> · '+esc(c.language||'ar')+' · '+(c.score??'—')+'/'+(c.total??'—')+' · '+esc(String(c.issued_at||'').slice(0,10))+' · '+esc(c.status||'active')+'</div>').join('<hr>')+'</div>':'')}
   }catch(e){set('dashCourses',at('notSetup'));set('dashProgress',at('notSetup'));set('dashCerts',at('notSetup'))}
 }
 function onAuthChanged(){renderDashboard();if(authUser){document.getElementById('login').close();document.getElementById('account').scrollIntoView({behavior:'smooth'})}}
@@ -1264,6 +1266,7 @@ function replyDeep(q,forcedLang){
    const intro=document.getElementById('examIntro');if(!intro)return;
    intro.innerHTML=T('الدروس مجانية. الاختبار النهائي وشهادة الإتمام الإلكترونية مدفوعان: <b>9 دولارات</b> لهذا الكورس أو <b>29 دولارًا</b> لحزمة الكورسات الأربعة، ويشمل محاولة إعادة واحدة. 18 سؤالًا في 60 دقيقة والنجاح من 70%. عند النجاح: <b>شهادة إتمام إلكترونية PDF برقم تحقق وQR</b>. ليست شهادة ورقية وليست اعتمادًا رسميًا ولا ترخيصًا مهنيًا.','Lessons are free. The final exam and electronic completion certificate are paid: <b>$9</b> for this course or <b>$29</b> for all four courses, including one retake. 18 questions in 60 minutes; pass mark 70%. On passing: <b>electronic PDF completion certificate with verification number and QR</b>. Not a paper certificate, not official accreditation, and not a professional licence.')
    +'<div class="academy-actions" style="margin-top:12px"><span id="paidBuyLinks"></span></div>'
+   +'<label>'+T('لغة الشهادة الإلكترونية','Electronic certificate language')+'<select id="certLang"><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option><option value="ur">اردو</option></select></label>'
    +'<label>'+T('مفتاح الترخيص من Gumroad','Gumroad license key')+'<input id="licenseKey" dir="ltr" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX"></label>'
    +'<button class="btn" type="button" onclick="activateLicense()">'+T('تفعيل الشراء','Activate purchase')+'</button> <span id="paidMsg" aria-live="polite"></span>'
    +'<p><small>'+T('معاينة الشهادة للمراجعة فقط — معاينة غير صالحة ولا تُعد شهادة.','Certificate preview is for review only — invalid preview, not a certificate.')+'</small></p>';
@@ -1275,7 +1278,7 @@ function replyDeep(q,forcedLang){
    if(error){let msg=error.message||String(error);try{const ctx=await error.context?.json();if(ctx?.error)msg=ctx.error}catch(e){}throw new Error(msg)}
    return data;
  }
- window.loadPaidStatus=async function(course){
+ window.loadPaidStatus=async function(course){const cl=document.getElementById('certLang');if(cl){cl.value=localStorage.getItem('qhsseCertLang')||(en?'en':'ar');cl.onchange=()=>localStorage.setItem('qhsseCertLang',cl.value)}
    const box=document.getElementById('paidBuyLinks');if(!box)return;
    try{const st=await paidCall({action:'status'});const prods=st.products||[];
      const one=prods.find(p=>p.course_id===course.id),bundle=prods.find(p=>p.course_id==='bundle-4');
@@ -1304,18 +1307,11 @@ function replyDeep(q,forcedLang){
      tick();examTimer=setInterval(tick,1000);document.getElementById('submitExam').onclick=submitExam;box.scrollIntoView({behavior:'smooth'});
    }).catch(e=>{btn.disabled=false;box.innerHTML='<p>'+T('لا يمكن بدء الاختبار: ','Cannot start exam: ')+e.message+T(' — تأكد من الدفع وتفعيل مفتاح Gumroad.',' — check payment and Gumroad key activation.')+'</p>'});
  }
- function certPdf(cert){
-   // Only server-issued electronic certificate; QR points to public verification.
-   const verify=location.href.split('#')[0].split('?')[0]+'?cert='+encodeURIComponent(cert.certificate_number)+'#academy';
-   const qr='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+encodeURIComponent(verify);
-   const w=window.open('','_blank');if(!w)return;
-   w.document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Electronic Certificate '+cert.certificate_number+'</title><style>body{font-family:Arial;text-align:center;padding:48px;color:#071a33} .box{border:4px solid #c9a84c;padding:48px} h1{color:#8a6d2f} .disclaimer{color:#444}</style></head><body><div class="box"><h1>Electronic Certificate of Completion</h1><p>QHSSE Professional Support — Eng. KUSAI NAJJAR | QHSSE</p><h2>'+cert.holder_name+'</h2><p>'+cert.course_title+'</p><p>Score: '+cert.score+' / '+cert.total+'</p><p>Certificate number: <b>'+cert.certificate_number+'</b></p><img alt="Verification QR" src="'+qr+'"><p>'+verify+'</p><p class="disclaimer">Electronic internal completion certificate (PDF) with verification number and QR. Not a paper certificate and not official accreditation.</p><button onclick="window.print()">Save as PDF / Print</button></div></body></html>');
-   w.document.close();
- }
+ function certPdf(cert){window.qhsseCertPdf(cert,document.getElementById('certLang')?.value||cert.language||localStorage.getItem('qhsseCertLang')||(en?'en':'ar'))}
  function submitExam(){
    clearInterval(examTimer);const answers={};paidQuestions.forEach((q,i)=>{const a=document.querySelector('input[name=pq'+i+']:checked');if(a)answers[q.id]=+a.value});
    const res=document.getElementById('examResult');res.hidden=false;res.innerHTML='<p>'+T('جارٍ التصحيح على الخادم...','Grading on server...')+'</p>';
-   paidCall({action:'submit_exam',attempt_id:paidAttemptId,answers}).then(d=>{
+   paidCall({action:'submit_exam',attempt_id:paidAttemptId,answers,certificate_language:document.getElementById('certLang')?.value||localStorage.getItem('qhsseCertLang')||(en?'en':'ar'),holder_names:(()=>{try{return JSON.parse(localStorage.getItem('qhsseCertificateNames')||'{}')}catch(e){return{}}})()}).then(d=>{
      if(d.passed&&d.certificate){res.innerHTML='<h3>'+T('تهانينا — اجتزت الاختبار','Congratulations — you passed')+' ('+d.score+' / '+d.total+')</h3><p>'+T('شهادتك الإلكترونية PDF جاهزة برقم تحقق وQR. ليست شهادة ورقية وليست اعتمادًا رسميًا.','Your electronic PDF certificate is ready with verification number and QR. Not a paper certificate and not official accreditation.')+'</p><p dir="ltr"><b>'+d.certificate.certificate_number+'</b></p><button class="btn gold" id="downloadCert">'+T('تنزيل الشهادة الإلكترونية PDF','Download electronic PDF certificate')+'</button>';
        document.getElementById('downloadCert').onclick=()=>certPdf(d.certificate);}
      else res.innerHTML='<h3>'+T('نتيجة الاختبار: ','Exam result: ')+d.score+' / '+d.total+'</h3><p>'+T('لم يتحقق حد النجاح 70%. لديك محاولة إعادة واحدة ضمن شرائك.','The 70% pass mark was not achieved. One retake is included in your purchase.')+'</p>';
@@ -1423,6 +1419,70 @@ function replyDeep(q,forcedLang){
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+})();
+</script>
+<script>
+/* Approved QHSSE certificates: 4 separate languages, watermark, dynamic fields */
+(function(){
+const L={
+ar:{rtl:1,dir:'rtl',platform:'الداعم المهني QHSSE',title:'شهادة إتمام إلكترونية',certify:'تشهد منصة الداعم المهني بأن',completed:'قد أتمّ بنجاح متطلبات الكورس والاختبار النهائي',detail:'12 درسًا · اختبار نهائي 18 سؤالًا · النجاح 70 بالمئة',date:'تاريخ الإصدار',no:'رقم التحقق',result:'النتيجة',founder:'مؤسس منصة الداعم المهني',disc:'شهادة إتمام إلكترونية داخلية، ليست اعتمادًا رسميًا ولا ترخيصًا مهنيًا',scan:'امسح للتحقق',elec:'شهادة إلكترونية'},
+en:{rtl:0,dir:'ltr',platform:'QHSSE PROFESSIONAL SUPPORT',title:'Certificate of Completion',certify:'This is to certify that',completed:'has successfully completed the course and final examination',detail:'12 lessons | Final exam: 18 questions | Pass mark: 70%',date:'ISSUE DATE',no:'CERTIFICATE NO.',result:'RESULT',founder:'Founder, QHSSE Professional Support',disc:'Internal electronic completion certificate — not official accreditation or a professional licence',scan:'Scan to verify',elec:'Electronic Certificate'},
+tr:{rtl:0,dir:'ltr',platform:'QHSSE MESLEKİ DESTEK',title:'Tamamlama Sertifikası',certify:'Bu belge ile onaylanır ki',completed:'kursu ve final sınavını başarıyla tamamlamıştır',detail:'12 ders | Final sınavı: 18 soru | Başarı puanı: %70',date:'DÜZENLEME TARİHİ',no:'SERTİFİKA NO.',result:'SONUÇ',founder:'Kurucu, QHSSE Mesleki Destek',disc:'Dahili elektronik tamamlama sertifikasıdır — resmi akreditasyon veya mesleki lisans değildir',scan:'Doğrulamak için tarayın',elec:'Elektronik Sertifika'},
+ur:{rtl:1,dir:'rtl',platform:'پیشہ ورانہ معاونت QHSSE',title:'تکمیل کا الیکٹرانک سرٹیفکیٹ',certify:'تصدیق کی جاتی ہے کہ',completed:'نے کورس اور حتمی امتحان کامیابی سے مکمل کیا ہے',detail:'12 اسباق · حتمی امتحان: 18 سوالات · کامیابی: 70 فیصد',date:'تاریخِ اجراء',no:'سرٹیفکیٹ نمبر',result:'نتیجہ',founder:'بانی، پیشہ ورانہ معاونت',disc:'یہ داخلی الیکٹرانک تکمیلی سرٹیفکیٹ ہے، سرکاری منظوری یا پیشہ ورانہ لائسنس نہیں',scan:'تصدیق کے لیے اسکین کریں',elec:'الیکٹرانک سرٹیفکیٹ'}};
+const COURSES={basics:{ar:'أساسيات QHSSE',en:'QHSSE Basics',tr:'QHSSE Temelleri',ur:'QHSSE کی بنیادیات'},risk:{ar:'تقييم المخاطر والتحكم بها',en:'Risk Assessment and Control',tr:'Risk Değerlendirme ve Kontrol',ur:'خطرات کی جانچ اور کنٹرول'},quality:{ar:'الجودة وISO 9001 وLean Six Sigma',en:'Quality, ISO 9001, and Lean Six Sigma',tr:'Kalite, ISO 9001 ve Lean Six Sigma',ur:'معیار، ISO 9001 اور Lean Six Sigma'},'hse-ai':{ar:'HSE والذكاء الاصطناعي',en:'HSE and Artificial Intelligence',tr:'HSE ve Yapay Zekâ',ur:'HSE اور مصنوعی ذہانت'}};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+window.qhsseCertPdf=function(cert,lang){
+ lang=L[lang]?lang:'ar';const t=L[lang],rtl=t.rtl;
+ const names=(()=>{try{return JSON.parse(localStorage.getItem('qhsseCertificateNames')||'{}')}catch(e){return{}}})();
+ const holder=(lang==='ar'?(cert.holder_name_ar||names.ar):lang==='en'?(cert.holder_name_en||names.en):null)||cert.holder_name||cert.full_name||'—';
+ const course=(COURSES[cert.course_id]||{})[lang]||cert.course_title||cert.title||'QHSSE';
+ const num=cert.certificate_number||cert.serial_number||'';
+ const date=cert.issued_at?new Date(cert.issued_at).toLocaleDateString('en-GB'):'';
+ const pct=cert.percentage??(cert.score!=null&&cert.total?Math.round(cert.score/cert.total*100):null);
+ const verify=location.href.split('#')[0].split('?')[0]+'?cert='+encodeURIComponent(num)+'#academy';
+ const qr='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(verify);
+ const logo=document.querySelector('img[data-qhsse-logo],.logo img,header img')?.src||'og-image.jpg';
+ const w=window.open('','_blank');if(!w)return;
+ w.document.write(`<!doctype html><html lang="${lang}" dir="${t.dir}"><head><meta charset="utf-8"><title>${esc(t.title)} ${esc(num)}</title>
+ <style>@page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Noto Kufi Arabic','Noto Nastaliq Urdu',serif;background:#e8e2d2}
+ .cert{position:relative;width:297mm;height:210mm;margin:auto;background:#fdfbf4;color:#142341;overflow:hidden;border:2mm solid #c9a227;outline:1px solid #c9a227;outline-offset:-6mm}
+ .band{position:absolute;top:0;bottom:0;width:64mm;background:linear-gradient(160deg,#0a2a5e,#041637);color:#fff;text-align:center;padding:14mm 6mm;${rtl?'right:0;border-left:2mm solid #c9a227':'left:0;border-right:2mm solid #c9a227'}}
+ .band img{width:46mm;height:46mm;object-fit:cover;border-radius:50%;border:1.5mm solid #e8c766}
+ .band h3{color:#e8c766;letter-spacing:1px}.band p{font-size:11pt;line-height:1.7}.band .qr{width:30mm;height:30mm;border-radius:0;border:1mm solid #c9a227;background:#fff}
+ .main{position:absolute;top:0;bottom:0;${rtl?'left:0;right:66mm':'right:0;left:66mm'};padding:14mm 16mm;text-align:center}
+ .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+ .wm img{width:125mm;height:125mm;object-fit:cover;border-radius:50%;opacity:.10;filter:sepia(1) saturate(2)}
+ .main>*{position:relative}.platform{font-size:17pt;font-weight:bold;color:#041637}.rule{width:70mm;height:1mm;background:#c9a227;margin:4mm auto}
+ h1{font-size:30pt;color:#041637;margin:3mm}.muted{color:#5f697d;font-size:14pt}.name{font-size:27pt;font-weight:bold;color:#041637;border-bottom:1mm solid #c9a227;padding-bottom:3mm;margin:5mm 8mm}
+ .course{font-size:21pt;font-weight:bold;color:#041637}.meta{display:flex;justify-content:space-around;margin:8mm 0}.meta b{display:block;color:#041637}.meta span{font-size:13pt}
+ .sig{font-size:16pt;color:#041637}.gold{color:#a9821f;font-weight:bold;letter-spacing:1px}.disc{color:#96463c;font-size:11pt}
+ @media print{body{background:#fff}.cert{margin:0}}</style></head><body>
+ <div class="cert"><div class="band"><img src="${logo}" alt="QHSSE"><h3>Eng. KUSAI NAJJAR</h3><p>| QHSSE |<br>QUALITY | HEALTH<br>SAFETY | SECURITY<br>ENVIRONMENT</p><img class="qr" src="${qr}" alt="QR"><p>${esc(t.scan)}<br><span dir="ltr">${esc(num)}</span><br>${esc(t.elec)}</p></div>
+ <div class="main"><div class="wm"><img src="${logo}" alt=""></div>
+ <div class="platform">${esc(t.platform)}</div><div class="rule"></div><h1>${esc(t.title)}</h1>
+ <p class="muted">${esc(t.certify)}</p><div class="name">${esc(holder)}</div>
+ <p class="muted">${esc(t.completed)}</p><div class="course">${esc(course)}</div><p class="muted">${esc(t.detail)}</p>
+ <div class="meta"><div><b>${esc(t.date)}</b><span dir="ltr">${esc(date)}</span></div><div><b>${esc(t.no)}</b><span dir="ltr">${esc(num)}</span></div><div><b>${esc(t.result)}</b><span dir="ltr">${pct==null?'—':pct+' %'}${cert.score!=null?' ('+cert.score+'/'+cert.total+')':''}</span></div></div>
+ <div class="sig">Eng. KUSAI NAJJAR</div><div class="gold">Eng. KUSAI NAJJAR | QHSSE</div><p class="muted">${esc(t.founder)}</p>
+ <p class="disc">${esc(t.disc)}</p></div></div>
+ <script>window.onload=()=>setTimeout(()=>window.print(),600)<\/script></body></html>`);
+ w.document.close();
+};
+/* Public verification via safe RPC (fallback: Edge Function) */
+const oldVerify=window.verifyCertificate;
+window.verifyCertificate=async function(){
+ const serial=document.getElementById('certSerial')?.value.trim(),out=document.getElementById('verifyResult');
+ if(!serial||!out)return oldVerify&&oldVerify();
+ out.textContent='…';
+ try{
+  let c=null;
+  if(typeof sb!=='undefined'&&sb){const r=await sb.rpc('verify_certificate',{p_serial:serial});if(!r.error&&r.data)c=Array.isArray(r.data)?r.data[0]:r.data;
+   if(!c){const f=await sb.functions.invoke('qhsse-paid-exam',{body:{action:'verify_certificate',serial}});c=f.data?.certificate}}
+  if(!c){out.textContent=document.documentElement.lang==='en'?'No recorded certificate with this number.':'لم يُعثر على شهادة مسجلة بهذا الرقم.';return}
+  const link=location.href.split('#')[0].split('?')[0]+'?cert='+encodeURIComponent(serial)+'#academy';
+  out.innerHTML='<b>'+esc(c.holder_name||'—')+'</b><br>'+esc(c.course_title||c.title||'')+'<br><span dir="ltr">'+esc(c.certificate_number||serial)+'</span> · '+esc(c.language||'ar')+' · '+esc(String(c.issued_at||'').slice(0,10))+' · '+esc(c.status||'active')+'<br><small>'+esc(c.disclaimer||'Electronic internal completion certificate — not official accreditation.')+'</small><div class="course-actions"><button class="btn" onclick="copyVerifyLink(\''+link+'\')">Copy verification link / نسخ رابط التحقق</button></div>';
+ }catch(e){return oldVerify&&oldVerify()}
+};
 })();
 </script>
 </body></html>
