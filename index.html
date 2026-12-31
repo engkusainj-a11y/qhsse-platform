@@ -354,7 +354,15 @@ footer img{width:195px!important;height:195px!important}
  .chat-form input{flex:1 1 auto!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:10px 12px!important;font-size:16px!important}
  .chat-form button{flex:0 0 auto!important;min-height:44px!important;padding:8px 16px!important;font-size:15px!important}
 }
-</style><style id="academic-polish">body{font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;text-rendering:optimizeLegibility}h1,h2,h3,h4{letter-spacing:0}.intro,.sub,.card p,.book p{line-height:1.9}button,.btn{letter-spacing:.1px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8c766;outline-offset:3px}.kicker{text-transform:uppercase;letter-spacing:.6px}.exam-q label{line-height:1.8}.auth-status{line-height:1.8}.faq-item .ans{line-height:1.95}footer p{line-height:1.9}</style></head><body>
+</style><style id="academic-polish">body{font-family:Cairo,"Segoe UI",Tahoma,Arial,sans-serif;text-rendering:optimizeLegibility}h1,h2,h3,h4{letter-spacing:0}.intro,.sub,.card p,.book p{line-height:1.9}button,.btn{letter-spacing:.1px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #e8c766;outline-offset:3px}.kicker{text-transform:uppercase;letter-spacing:.6px}.exam-q label{line-height:1.8}.auth-status{line-height:1.8}.faq-item .ans{line-height:1.95}footer p{line-height:1.9}</style>
+<style id="academy-pro">
+.academy-tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;margin:22px 0}.academy-tools label{font-weight:800;color:#e8c766}.academy-tools input,.academy-tools select,.verify-box input,.cert-name-grid input{width:100%;box-sizing:border-box;margin-top:7px;padding:13px 15px;border-radius:13px;border:1px solid #385276;background:#07172e;color:#fff;font:inherit}
+.course-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.course-meta span{border:1px solid #385276;border-radius:999px;padding:4px 12px;color:#dbe6f5;font-size:14px}.course-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.course-empty{grid-column:1/-1;text-align:center;color:#dbe6f5}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:24px 0}.detail-card{background:linear-gradient(145deg,#0c2444,#081a31);border:1px solid #385276;border-radius:18px;padding:22px}.detail-card h4{color:#e8c766;font-size:21px;margin:0 0 12px}.detail-card ul,.detail-card ol{line-height:1.9;color:#dbe6f5;padding-inline-start:22px}.detail-card p{color:#dbe6f5;line-height:1.85}
+.progress-track{height:14px;background:#122b4a;border-radius:999px;overflow:hidden;margin:12px 0}.progress-track i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#f3d77a);width:0;transition:width .35s}.lesson-check{margin-top:16px;border-top:1px solid #385276;padding-top:14px}.lesson-check h4{color:#e8c766;margin:0 0 10px}.lesson-check label{display:block;color:#dbe6f5;line-height:1.7;margin:8px 0}.lesson-check .feedback{min-height:28px;font-weight:800}
+.student-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.student-tabs button.active{background:#d4af37;color:#061426}.student-extra{margin-top:20px}.cert-name-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cert-preview{margin-top:16px;background:#fff;color:#07172e;border:3px double #d4af37;border-radius:14px;padding:24px;text-align:center}.cert-preview b{display:block;font-size:26px;margin:10px}.verify-box{margin:30px 0;background:linear-gradient(145deg,#0c2444,#081a31);border:1px solid #d4af37;border-radius:20px;padding:24px}.verify-row{display:flex;gap:12px}.verify-row input{flex:1}.verify-result{margin-top:16px;color:#dbe6f5;line-height:1.85}.notice-list{line-height:1.9;color:#dbe6f5}
+@media(max-width:760px){.academy-tools,.detail-grid,.cert-name-grid{grid-template-columns:1fr}.verify-row{flex-direction:column}.student-tabs button{flex:1 1 42%}.course-actions .btn{flex:1 1 100%;text-align:center}}
+</style></head><body>
 <header><div class="wrap"><div class="top">
 <a class="brand" href="#home"><img src="" data-qhsse-logo="1" width="1600" height="1600" alt="شعار QHSSE"><span class="bt"><span class="brand-name">الداعم المهني <bdi class="brand-code" dir="ltr">QHSSE</bdi></span></span></a>
 <div class="actions"><button onclick="toggleLang()" id="langBtn">EN 🌐</button><button onclick="openLogin()" id="authBtn">تسجيل الدخول</button><a class="btn gold" href="#links" data-ar="تواصل معنا" data-en="Contact us">تواصل معنا</a><button onclick="openDrawer()" data-ar="القائمة ☰" data-en="Menu ☰">☰ القائمة</button></div>
@@ -780,7 +788,162 @@ function downloadTemplate(i,f){
  const meta=en?[['Facility / Project',''],['Department / Location',''],['Prepared by',''],['Date',''],['Reviewed / Approved by','']]:[['المنشأة / المشروع',''],['الإدارة / الموقع',''],['إعداد',''],['التاريخ',''],['مراجعة / اعتماد','']];
  const metaRows=meta.map(m=>'<tr><th class="label">'+esc(m[0])+'</th><td></td></tr>').join('');
  const rows=d.fields.map((field,j)=>'<tr><td class="num">'+(j+1)+'</td><th class="label">'+esc(field)+'</th><td></td></tr>').join('');
- const html='<!DOCTYPE html><html lang="'+(en?'en':'ar')+'" dir="'+(en?'ltr':'rtl')+'"><head><meta charset="utf-8"><title>'+esc(d.title)+' | Eng. KUSAI NAJJAR | QHSSE</title><style>@page{size:A4;margin:18mm}body{font-family:Cairo,Arial,sans-serif;color:#0f172a;line-height:1.7}.header{background:#07172e;color:#fff;padding:22px 26px;border-bottom:6px solid #d4af37}.header .brand{font-size:22px;font-weight:bold}.header .sub{color:#d9e4f2}h1{color:#07172e;margin:26px 0 6px;font-size:28px}.desc{color:#475569;margin:0 0 22px}h2{color:#07172e;font-size:19px;margin:24px 0 10px}table{border-collapse:collapse;width:100%;margin-bottom:18px}td,th{border:1px solid #94a3b8;padding:11px 13px;vertical-align:top}thead th{background:#07172e;color:#fff}.label{background:#f1f5f9;text-align:start;width:34%}.num{width:7%;text-align:center;font-weight:bold}.sign td{height:54px}.footer{margin-top:26px;border-top:3px solid #d4af37;padding-top:12px;color:#475569;font-size:12px}.footer b{color:#07172e}</style></head><body><div class="header"><div class="brand">Eng. KUSAI NAJJAR | QHSSE</div><div class="sub">'+(en?'QHSSE Professional Support — Academic Professional Template':'الداعم المهني QHSSE — نموذج مهني أكاديمي')+'</div></div><h1>'+esc(d.title)+'</h1><p class="desc">'+esc(d.desc)+'</p><h2>'+(en?'Document Control':'بيانات ضبط النموذج')+'</h2><table>'+metaRows+'</table><h2>'+(en?'Template Fields':'حقول النموذج')+'</h2><table><thead><tr><th>#</th><th>'+(en?'Field':'الحقل')+'</th><th>'+(en?'Entry / Evidence':'الإدخال / الدليل')+'</th></tr></thead><tbody>'+rows+'</tbody></table><h2>'+(en?'Review and Approval':'المراجعة والاعتماد')+'</h2><table class="sign"><tr><th class="label">'+(en?'Prepared by':'إعداد')+'</th><td></td><th class="label">'+(en?'Signature / Date':'التوقيع / التاريخ')+'</th><td></td></tr><tr><th class="label">'+(en?'Reviewed / Approved by':'مراجعة / اعتماد')+'</th><td></td><th class="label">'+(en?'Signature / Date':'التوقيع / التاريخ')+'</th><td></td></tr></table><div class="footer"><b>Eng. KUSAI NAJJAR | QHSSE</b><br>'+(en?'Professional template — adapt to site conditions and applicable local requirements. This template does not replace a site-specific risk assessment or regulatory advice.':'نموذج مهني — يُكيَّف مع ظروف الموقع والمتطلبات المحلية المعمول بها، ولا يغني عن تقييم مخاطر خاص بالموقع أو المشورة التنظيمية المختصة.')+'</div></body></html>';
+ const html='<!DOCTYPE html><html lang="'+(en?'en':'ar')+'" dir="'+(en?'ltr':'rtl')+'"><head><meta charset="utf-8"><title>'+esc(d.title)+' | Eng. KUSAI NAJJAR | QHSSE</title><style>@page{size:A4;margin:18mm}body{font-family:Cairo,Arial,sans-serif;color:#0f172a;line-height:1.7}.header{background:#07172e;color:#fff;padding:22px 26px;border-bottom:6px solid #d4af37}.header .brand{font-size:22px;font-weight:bold}.header .sub{color:#d9e4f2}h1{color:#07172e;margin:26px 0 6px;font-size:28px}.desc{color:#475569;margin:0 0 22px}h2{color:#07172e;font-size:19px;margin:24px 0 10px}table{border-collapse:collapse;width:100%;margin-bottom:18px}td,th{border:1px solid #94a3b8;padding:11px 13px;vertical-align:top}thead th{background:#07172e;color:#fff}.label{background:#f1f5f9;text-align:start;width:34%}.num{width:7%;text-align:center;font-weight:bold}.sign td{height:54px}.footer{margin-top:26px;border-top:3px solid #d4af37;padding-top:12px;color:#475569;font-size:12px}.footer b{color:#07172e}</style></head><body><div class="header"><div class="brand">Eng. KUSAI NAJJAR | QHSSE</div><div class="sub">'+(en?'QHSSE Professional Support — Academic Professional Template':'الداعم المهني QHSSE — نموذج مهني أكاديمي')+'</div></div><h1>'+esc(d.title)+'</h1><p class="desc">'+esc(d.desc)+'</p><h2>'+(en?'Document Control':'بيانات ضبط النموذج')+'</h2><table>'+metaRows+'</table><h2>'+(en?'Template Fields':'حقول النموذج')+'</h2><table><thead><tr><th>#</th><th>'+(en?'Field':'الحقل')+'</th><th>'+(en?'Entry / Evidence':'الإدخال / الدليل')+'</th></tr></thead><tbody>'+rows+'</tbody></table><h2>'+(en?'Review and Approval':'المراجعة والاعتماد')+'</h2><table class="sign"><tr><th class="label">'+(en?'Prepared by':'إعداد')+'</th><td></td><th class="label">'+(en?'Signature / Date':'التوقيع / التاريخ')+'</th><td></td></tr><tr><th class="label">'+(en?'Reviewed / Approved by':'مراجعة / اعتماد')+'</th><td></td><th class="label">'+(en?'Signature / Date':'التوقيع / التاريخ')+'</th><td></td></tr></table><div class="footer"><b>Eng. KUSAI NAJJAR | QHSSE</b><br>'+(en?'Professional template — adapt to site conditions and applicable local requirements. This template does not replace a site-specific risk assessment or regulatory advice.':'نموذج مهني — يُكيَّف مع ظروف الموقع والمتطلبات المحلية المعمول بها، ولا يغني عن تقييم مخاطر خاص بالموقع أو المشورة التنظيمية المختصة.')+'</div>
+<script id="academy-pro-script">
+(function(){
+ const $=id=>document.getElementById(id), T=(ar,enText)=>en?enText:ar;
+ const COURSE_META={
+ 'أساسيات QHSSE':{status:'available',cat:'safety',level:['تأسيسي','Foundation'],duration:['نحو 104 دقائق فيديو + اختبار 60 دقيقة','About 104 minutes of video + 60-minute exam'],outcomes:[['شرح أبعاد QHSSE الخمسة وترابطها','Explain the five QHSSE dimensions and how they connect'],['تحديد المخاطر وتقييمها وتطبيق الضوابط','Identify and assess hazards and apply controls'],['تطبيق أساسيات تصاريح العمل وLOTO والعمل الآمن','Apply permit-to-work, LOTO, and safe-work basics'],['الإبلاغ عن الحوادث الوشيكة ودعم التحسين المستمر','Report near misses and support continual improvement']]},
+ 'الصحة والسلامة مع الذكاء الاصطناعي':{status:'upcoming',cat:'safety',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'الجودة مع الذكاء الاصطناعي':{status:'upcoming',cat:'quality',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'HSE والذكاء الاصطناعي':{status:'upcoming',cat:'safety',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'السوائل القابلة للاشتعال':{status:'preparation',cat:'safety',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'دليل OSHA':{status:'preparation',cat:'safety',level:['تأسيسي إلى متوسط','Foundation to intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'تدريب المتدربين مع الذكاء الاصطناعي':{status:'preparation',cat:'quality',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'الهندسة الزراعية مع الذكاء الاصطناعي':{status:'preparation',cat:'environment',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']},
+ 'عصر زيت الزيتون وثفل الزيتون':{status:'preparation',cat:'environment',level:['متوسط','Intermediate'],duration:['12 درسًا مخططًا','12 planned lessons']}
+ };
+ const EN_TITLES={'أساسيات QHSSE':'QHSSE Basics','الصحة والسلامة مع الذكاء الاصطناعي':'Health and Safety with AI','الجودة مع الذكاء الاصطناعي':'Quality with AI','السوائل القابلة للاشتعال':'Flammable Liquids','دليل OSHA':'OSHA Guide','تدريب المتدربين مع الذكاء الاصطناعي':'Training Trainees with AI','الهندسة الزراعية مع الذكاء الاصطناعي':'Agricultural Engineering with AI','عصر زيت الزيتون وثفل الزيتون':'Olive Oil and Pomace Extraction','HSE والذكاء الاصطناعي':'HSE and AI'};
+ function statusLabel(st){return st==='available'?T('متاحة الآن','Available now'):st==='upcoming'?T('قادمة','Upcoming'):T('قيد الإعداد','In preparation')}
+ function catLabel(c){return c==='quality'?T('الجودة','Quality'):c==='environment'?T('البيئة والقطاعات','Environment & sectors'):T('الصحة والسلامة','Health & safety')}
+ function progress(){let d={};try{d=JSON.parse(localStorage.getItem('qhsseBasicsLessonProgressV1')||'{}')}catch(e){}return d}
+ function doneCount(){return Object.values(progress()).filter(Boolean).length}
+ function nextLesson(){const d=progress();for(let i=1;i<=12;i++)if(!d[i])return i;return 13}
+ window.continueBasics=function(){openCourseDetails('basics');setTimeout(()=>{const n=nextLesson();if(n>12){$('examPanel').scrollIntoView({behavior:'smooth'});return}const card=document.querySelector('[data-lesson="'+n+'"]');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});if(n>=10)alert(T('أكملت الدروس المتاحة. الدروس 10 إلى 12 قيد الرفع على يوتيوب.','You completed the available lessons. Lessons 10–12 are still being uploaded to YouTube.'))},250)};
+ window.notifyCourse=async function(title){
+   let list=[];try{list=JSON.parse(localStorage.getItem('qhsseCourseWaitlist')||'[]')}catch(e){}
+   if(!list.includes(title)){list.push(title);localStorage.setItem('qhsseCourseWaitlist',JSON.stringify(list))}
+   let server='';
+   if(typeof sb!=='undefined'&&sb&&typeof authUser!=='undefined'&&authUser){
+     try{const r=await sb.from('course_waitlist').insert({user_id:authUser.id,email:authUser.email,course_title:title});server=r.error?T(' لم يُحفظ على الخادم بعد لأن جدول الانتظار غير مهيأ.',' It was not saved on the server yet because the waitlist table is not configured.'):T(' وحُفظ أيضًا في حسابك.',' It was also saved to your account.')}catch(e){server=T(' لم يُحفظ على الخادم بعد.',' It was not saved on the server yet.')}
+   }else server=T(' سجّل الدخول لحفظه في حسابك أيضًا.',' Sign in to save it to your account as well.');
+   alert(T('حُفظ طلب الإعلام عن «'+title+'» على هذا الجهاز.','Your notification request for “'+(EN_TITLES[title]||title)+'” was saved on this device.')+server);renderStudentExtra();
+ };
+ function annotateCards(){
+   document.querySelectorAll('#courseList .course-card').forEach(card=>{
+     if(!card.dataset.titleAr)card.dataset.titleAr=(card.querySelector('h3')?.textContent||'').trim();const title=card.dataset.titleAr;const meta=COURSE_META[title];if(!meta)return;
+     card.dataset.status=meta.status;card.dataset.category=meta.cat;card.dataset.search=(title+' '+(EN_TITLES[title]||'')+' '+catLabel(meta.cat)).toLowerCase();
+     const badge=card.querySelector('.course-badge');if(badge){badge.textContent=statusLabel(meta.status);badge.classList.toggle('muted',meta.status!=='available')}
+     let box=card.querySelector('.course-meta');if(!box){box=document.createElement('div');box.className='course-meta';card.querySelector('p')?.after(box)}
+     box.innerHTML='<span>'+esc(catLabel(meta.cat))+'</span><span>'+esc(meta.level[en?1:0])+'</span><span>'+esc(meta.duration[en?1:0])+'</span><span>'+T('12 درسًا','12 lessons')+'</span>';
+     let actions=card.querySelector('.course-actions');if(!actions){actions=document.createElement('div');actions.className='course-actions';card.appendChild(actions)}
+     const oldBtn=[...card.querySelectorAll(':scope > button')].find(b=>!actions.contains(b));if(oldBtn)actions.appendChild(oldBtn);
+     actions.querySelectorAll('[data-pro-action]').forEach(x=>x.remove());
+     if(meta.status==='available'){const b=document.createElement('button');b.className='btn';b.dataset.proAction='continue';b.textContent=T('تابع من آخر درس','Continue from last lesson');b.onclick=continueBasics;actions.appendChild(b)}
+     else{const b=document.createElement('button');b.className='btn';b.dataset.proAction='notify';b.textContent=T('أعلمني عند الفتح','Notify me when it opens');b.onclick=()=>notifyCourse(title);actions.appendChild(b)}
+   });
+ }
+ function renderToolbar(){
+   const list=$('courseList');if(!list)return;let bar=$('academyTools');
+   if(!bar){bar=document.createElement('div');bar.id='academyTools';bar.className='academy-tools';list.querySelector('.course-grid')?.before(bar)}
+   const q=$('courseSearch')?.value||'',st=$('courseStatus')?.value||'all',cat=$('courseCategory')?.value||'all';
+   bar.innerHTML='<label>'+T('ابحث عن دورة','Search courses')+'<input id="courseSearch" type="search" placeholder="'+T('مثال: جودة، سلامة، OSHA','e.g. quality, safety, OSHA')+'" value="'+esc(q)+'"></label>'
+   +'<label>'+T('الحالة','Status')+'<select id="courseStatus"><option value="all">'+T('كل الحالات','All statuses')+'</option><option value="available">'+statusLabel('available')+'</option><option value="upcoming">'+statusLabel('upcoming')+'</option><option value="preparation">'+statusLabel('preparation')+'</option></select></label>'
+   +'<label>'+T('المجال','Field')+'<select id="courseCategory"><option value="all">'+T('كل المجالات','All fields')+'</option><option value="safety">'+catLabel('safety')+'</option><option value="quality">'+catLabel('quality')+'</option><option value="environment">'+catLabel('environment')+'</option></select></label>';
+   $('courseStatus').value=st;$('courseCategory').value=cat;
+   ['courseSearch','courseStatus','courseCategory'].forEach(id=>$(id).addEventListener('input',filterCourses));
+   filterCourses();
+ }
+ window.filterCourses=function(){
+   const q=($('courseSearch')?.value||'').trim().toLowerCase(),st=$('courseStatus')?.value||'all',cat=$('courseCategory')?.value||'all';let visible=0;
+   document.querySelectorAll('#courseList .course-card').forEach(card=>{const ok=(!q||card.dataset.search.includes(q))&&(st==='all'||card.dataset.status===st)&&(cat==='all'||card.dataset.category===cat);card.hidden=!ok;if(ok)visible++});
+   let empty=$('courseEmpty');if(!empty){empty=document.createElement('p');empty.id='courseEmpty';empty.className='course-empty';document.querySelector('#courseList .course-grid')?.appendChild(empty)}
+   empty.hidden=visible>0;empty.textContent=T('لا توجد دورات مطابقة. جرّب كلمة أو مرشحًا آخر.','No matching courses. Try another keyword or filter.');
+ };
+ function detailHTML(title){
+   const meta=COURSE_META[title]||COURSE_META['أساسيات QHSSE'];const outcomes=meta.outcomes||[[T('بناء فهم مهني منظم للموضوع','Build structured professional understanding'),T('بناء فهم مهني منظم للموضوع','Build structured professional understanding')]];
+   const curriculum=title==='أساسيات QHSSE'?[...document.querySelectorAll('.lesson-card .lesson-head h3')].map((h,i)=>(i+1)+'. '+h.textContent.trim()):[T('12 درس فيديو مرتبًا بفتح متسلسل','12 ordered video lessons with sequential unlocking'),T('أسئلة تحقق قصيرة أثناء التعلم','Short knowledge checks during learning'),T('اختبار نهائي بعد إكمال الدروس','Final exam after completing lessons')];
+   return '<div class="detail-grid"><div class="detail-card"><h4>'+T('مخرجات التعلم','Learning outcomes')+'</h4><ul>'+outcomes.map(o=>'<li>'+esc(o[en?1:0])+'</li>').join('')+'</ul></div>'
+   +'<div class="detail-card"><h4>'+T('بيانات الدورة','Course information')+'</h4><p><b>'+T('الحالة: ','Status: ')+'</b>'+statusLabel(meta.status)+'<br><b>'+T('المستوى: ','Level: ')+'</b>'+esc(meta.level[en?1:0])+'<br><b>'+T('المدة: ','Duration: ')+'</b>'+esc(meta.duration[en?1:0])+'<br><b>'+T('طريقة التعلم: ','Delivery: ')+'</b>'+T('فيديو يوتيوب مضمّن داخل المنصة بالترتيب','Embedded YouTube video inside the platform, in sequence')+'</p></div>'
+   +'<div class="detail-card"><h4>'+T('المنهج','Curriculum')+'</h4><ol>'+curriculum.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>'
+   +'<div class="detail-card"><h4>'+T('شروط الشهادة بصدق','Certificate conditions')+'</h4><p>'+T('الشهادة الداخلية قيد إعداد التصميم وغير مفعلة حاليًا، وليست اعتمادًا رسميًا ولا تغني عن الترخيص المحلي. عند تفعيلها سيُشترط إكمال الدروس واجتياز الاختبار، وسيُتاح التحقق برقم الشهادة.','The internal certificate is still being designed and is not active; it is not official accreditation and does not replace local licensing. When activated, lesson completion and passing the exam will be required, with verification by certificate number.')+'</p></div></div>';
+ }
+ function renderDetails(){
+   let basics=$('basicsDetailPro');if(!basics){basics=document.createElement('div');basics.id='basicsDetailPro';$('courseDetails')?.querySelector('.academy-actions')?.after(basics)}
+   const count=doneCount(),pct=Math.round(count/12*100),next=nextLesson();
+   basics.innerHTML=detailHTML('أساسيات QHSSE')+'<div class="detail-card"><h4>'+T('تقدمك المفصل','Your detailed progress')+'</h4><div class="progress-track"><i style="width:'+pct+'%"></i></div><p>'+count+' / 12 — '+pct+'% • '+(next<=12?T('الدرس التالي: '+next,'Next lesson: '+next):T('الدروس مكتملة','Lessons completed'))+'</p><button class="btn gold" onclick="continueBasics()">'+T('تابع من آخر درس','Continue from last lesson')+'</button> <button class="btn" onclick="notifyCourse(\'أساسيات QHSSE\')">'+T('أعلمني عند رفع الدروس 10–12','Notify me when lessons 10–12 are uploaded')+'</button></div>';
+   let planned=$('plannedDetailPro');if(!planned){planned=document.createElement('div');planned.id='plannedDetailPro';$('plannedCourseDetails')?.appendChild(planned)}
+   let title=$('plannedCourseTitle')?.textContent.trim()||'الصحة والسلامة مع الذكاء الاصطناعي';if(!COURSE_META[title])title=Object.keys(EN_TITLES).find(k=>EN_TITLES[k]===title)||title;
+   planned.innerHTML=detailHTML(title)+'<div class="course-actions"><button class="btn gold" onclick="notifyCourse(\''+title.replace(/'/g,"\\'")+'\')">'+T('أعلمني عند الفتح','Notify me when it opens')+'</button></div>';
+ }
+ const CHECKS={1:[['ما أبعاد QHSSE؟','What are the QHSSE dimensions?'],[['الجودة والصحة والسلامة والأمن والبيئة','Quality, health, safety, security, and environment'],['المبيعات والتسويق فقط','Sales and marketing only']],0],3:[['أول خطوة في تقييم المخاطر؟','First step in risk assessment?'],[['شراء معدات حماية','Buy PPE'],['تحديد الخطر ومن قد يتضرر','Identify the hazard and who may be harmed']],1],5:[['هدف LOTO؟','Purpose of LOTO?'],[['عزل الطاقة ومنع التشغيل غير المقصود','Isolate energy and prevent unintended start-up'],['تسريع الصيانة فقط','Only speed up maintenance']],0],8:[['قبل صيانة كهربائية؟','Before electrical maintenance?'],[['العزل والتحقق من انعدام الجهد','Isolate and verify zero voltage'],['لمس الدائرة للفحص','Touch the circuit to test it']],0],9:[['دخول مكان محصور يتطلب؟','Confined-space entry requires?'],[['دخولًا فرديًا سريعًا','Fast solo entry'],['تصريحًا وقياس غازات ومراقبًا وخطة إنقاذ','Permit, gas testing, attendant, and rescue plan']],1]};
+ function renderChecks(){
+   Object.entries(CHECKS).forEach(([n,data])=>{
+     const body=document.querySelector('[data-lesson="'+n+'"] .lesson-body');if(!body)return;let box=body.querySelector('.lesson-check');
+     if(!box){box=document.createElement('div');box.className='lesson-check';body.appendChild(box)}
+     let saved={};try{saved=JSON.parse(localStorage.getItem('qhsseLessonChecks')||'{}')}catch(e){}
+     box.innerHTML='<h4>'+T('تحقق سريع من الفهم','Quick knowledge check')+'</h4><p>'+esc(data[0][en?1:0])+'</p>'+data[1].map((o,i)=>'<label><input type="radio" name="check'+n+'" value="'+i+'" '+(saved[n]===i?'checked':'')+'> '+esc(o[en?1:0])+'</label>').join('')+'<button class="btn" type="button">'+T('تحقق من الإجابة','Check answer')+'</button><p class="feedback" aria-live="polite"></p>';
+     box.querySelector('button').onclick=()=>{const sel=box.querySelector('input:checked'),fb=box.querySelector('.feedback');if(!sel){fb.textContent=T('اختر إجابة أولًا.','Choose an answer first.');return}const val=+sel.value;saved[n]=val;localStorage.setItem('qhsseLessonChecks',JSON.stringify(saved));fb.textContent=val===data[2]?T('إجابة صحيحة. أحسنت.','Correct. Well done.'):T('ليست الإجابة الصحيحة. راجع الدرس وحاول مجددًا.','Not correct. Review the lesson and try again.');fb.style.color=val===data[2]?'#7ee2a8':'#ffb4b4'};
+   });
+ }
+ function renderVerify(){
+   let box=$('certVerify');if(!box){box=document.createElement('div');box.id='certVerify';box.className='verify-box';$('academy')?.querySelector('.academy-wrap')?.appendChild(box)}
+   const current=$('certSerial')?.value||new URLSearchParams(location.search).get('cert')||(location.hash.match(/verify=([^&]+)/)||[])[1]||'';
+   box.innerHTML='<h3>'+T('التحقق من شهادة','Verify a certificate')+'</h3><p>'+T('أدخل رقم الشهادة كما هو مكتوب عليها. الشهادات الداخلية غير مفعلة حاليًا، فلن تظهر نتيجة إلا لشهادة مسجلة فعليًا في قاعدة البيانات.','Enter the certificate number exactly as printed. Internal certificates are not active yet, so only a certificate actually recorded in the database can return a result.')+'</p><div class="verify-row"><input id="certSerial" dir="ltr" placeholder="QHSSE-2026-0001" value="'+esc(decodeURIComponent(current))+'"><button class="btn gold" onclick="verifyCertificate()">'+T('تحقق','Verify')+'</button></div><div class="verify-result" id="verifyResult" aria-live="polite"></div>';
+ }
+ window.verifyCertificate=async function(){
+   const serial=$('certSerial').value.trim(),out=$('verifyResult');if(!serial){out.textContent=T('أدخل رقم الشهادة أولًا.','Enter the certificate number first.');return}
+   out.textContent=T('جارٍ التحقق...','Verifying...');
+   if(!(typeof sb!=='undefined'&&sb)){out.textContent=T('قاعدة البيانات غير متصلة على هذا الرابط، فلا يمكن التحقق الآن.','The database is not connected on this link, so verification is unavailable now.');return}
+   let found=null,lastError=null;
+   for(const col of ['certificate_number','serial_number','verification_code','serial','number']){
+     try{const r=await sb.from('certificates').select('*').eq(col,serial).limit(1);if(!r.error&&r.data?.length){found=r.data[0];break}if(r.error)lastError=r.error}catch(e){lastError=e}
+   }
+   if(!found){out.textContent=T('لم يُعثر على شهادة بهذا الرقم في السجلات المتاحة. قد تكون الشهادة غير مفعلة بعد أو الرقم غير صحيح أو التحقق العام غير مهيأ في قاعدة البيانات.','No certificate with this number was found in the available records. It may not be active yet, the number may be incorrect, or public verification may not be configured in the database.');return}
+   const title=found.title||found.course_title||T('شهادة إتمام','Completion certificate'),name=found.holder_name||found.full_name||found.name||'—',date=found.issued_at||found.issue_date||'—';
+   const link=location.href.split('#')[0].split('?')[0]+'?cert='+encodeURIComponent(serial)+'#academy';
+   const linked='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent(title)+'&organizationName='+encodeURIComponent('QHSSE Professional Support')+'&certUrl='+encodeURIComponent(link)+'&certId='+encodeURIComponent(serial);
+   out.innerHTML='<b>'+T('شهادة مسجلة','Recorded certificate')+'</b><br>'+esc(title)+'<br>'+T('الاسم: ','Name: ')+esc(name)+'<br>'+T('تاريخ الإصدار: ','Issue date: ')+esc(date)+'<div class="course-actions"><button class="btn" onclick="copyVerifyLink(\''+link.replace(/'/g,"\\'")+'\')">'+T('نسخ رابط التحقق','Copy verification link')+'</button><a class="btn gold" target="_blank" rel="noopener" href="'+linked+'">'+T('إضافة إلى LinkedIn','Add to LinkedIn')+'</a></div>';
+ };
+ window.copyVerifyLink=async function(link){try{await navigator.clipboard.writeText(link);alert(T('نُسخ رابط التحقق.','Verification link copied.'))}catch(e){prompt(T('انسخ رابط التحقق:','Copy the verification link:'),link)}};
+ let studentTab='courses';
+ window.setStudentTab=function(tab){studentTab=tab;renderStudentExtra()};
+ function renderStudentExtra(){
+   const sec=$('account');if(!sec||!(typeof authUser!=='undefined'&&authUser))return;
+   let tabs=$('studentTabs');if(!tabs){tabs=document.createElement('div');tabs.id='studentTabs';tabs.className='student-tabs';$('dashGrid')?.before(tabs)}
+   const labels={courses:T('دوراتي','My courses'),certs:T('شهاداتي','My certificates'),account:T('حسابي','My account'),notices:T('إشعاراتي','My notifications')};
+   tabs.innerHTML=Object.entries(labels).map(([k,v])=>'<button class="'+(studentTab===k?'active':'')+'" onclick="setStudentTab(\''+k+'\')">'+v+'</button>').join('');
+   const cards=[...document.querySelectorAll('#dashGrid .dash-card')];
+   cards.forEach((card,i)=>{let show=true;if(studentTab==='courses')show=i===1||i===2;if(studentTab==='certs')show=i===3;if(studentTab==='account')show=i===0||i>=4;if(studentTab==='notices')show=false;card.hidden=!show});
+   let extra=$('studentExtra');if(!extra){extra=document.createElement('div');extra.id='studentExtra';extra.className='student-extra';$('dashGrid')?.after(extra)}
+   if(studentTab==='courses'){
+     const count=doneCount(),pct=Math.round(count/12*100),next=nextLesson();
+     extra.innerHTML='<div class="detail-card"><h4>'+T('أساسيات QHSSE — تقدم مفصل','QHSSE Basics — detailed progress')+'</h4><div class="progress-track"><i style="width:'+pct+'%"></i></div><p>'+count+' / 12 — '+pct+'% • '+(next<=12?T('التالي: الدرس '+next,'Next: lesson '+next):T('اكتملت الدروس','Lessons completed'))+'</p><button class="btn gold" onclick="continueBasics()">'+T('تابع من آخر درس','Continue from last lesson')+'</button></div>';
+   }else if(studentTab==='certs'){
+     extra.innerHTML='<div class="detail-card"><h4>'+T('شهاداتي والتحقق','My certificates & verification')+'</h4><p id="studentCertList">'+T('جارٍ تحميل الشهادات المسجلة...','Loading recorded certificates...')+'</p><button class="btn" onclick="document.getElementById(\'certVerify\').scrollIntoView({behavior:\'smooth\'})">'+T('التحقق برقم شهادة','Verify by certificate number')+'</button></div>';loadStudentCerts();
+   }else if(studentTab==='account'){
+     let names={};try{names=JSON.parse(localStorage.getItem('qhsseCertificateNames')||'{}')}catch(e){}
+     const meta=authUser.user_metadata||{};const arName=names.ar||meta.certificate_name_ar||meta.full_name||'',enName=names.en||meta.certificate_name_en||'';
+     extra.innerHTML='<div class="detail-card"><h4>'+T('اسم الشهادة','Certificate name')+'</h4><p>'+T('اكتب الاسم كما تريده أن يظهر على الشهادة عند تفعيلها. المعاينة للمراجعة فقط ولا تعني إصدار شهادة.','Enter your name as it should appear when certificates are activated. This preview is for review only and does not issue a certificate.')+'</p><div class="cert-name-grid"><label>'+T('الاسم بالعربية','Name in Arabic')+'<input id="certNameAr" value="'+esc(arName)+'"></label><label>'+T('الاسم بالإنجليزية','Name in English')+'<input id="certNameEn" dir="ltr" value="'+esc(enName)+'"></label></div><div class="cert-preview"><span>Eng. KUSAI NAJJAR | QHSSE</span><b id="certPreviewAr">'+esc(arName||'—')+'</b><b id="certPreviewEn" dir="ltr">'+esc(enName||'—')+'</b><span>'+T('معاينة اسم الشهادة — غير مفعلة','Certificate-name preview — not active')+'</span></div><div class="course-actions"><button class="btn gold" onclick="saveCertificateNames()">'+T('حفظ اسم الشهادة','Save certificate name')+'</button></div><p id="certNameMsg" aria-live="polite"></p></div>';
+     $('certNameAr').oninput=e=>$('certPreviewAr').textContent=e.target.value||'—';$('certNameEn').oninput=e=>$('certPreviewEn').textContent=e.target.value||'—';
+   }else{
+     let wait=[];try{wait=JSON.parse(localStorage.getItem('qhsseCourseWaitlist')||'[]')}catch(e){}
+     const items=[T('الدروس 10 إلى 12 من أساسيات QHSSE قيد الرفع على يوتيوب.','QHSSE Basics lessons 10–12 are being uploaded to YouTube.'),T('الشهادة الداخلية قيد إعداد التصميم وغير مفعلة بعد.','The internal certificate is being designed and is not active yet.')].concat(wait.map(x=>T('طلبت الإعلام عند فتح: '+x,'You asked to be notified when this opens: '+(EN_TITLES[x]||x))));
+     extra.innerHTML='<div class="detail-card"><h4>'+T('إشعاراتي','My notifications')+'</h4><ul class="notice-list">'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+   }
+ }
+ async function loadStudentCerts(){
+   const out=$('studentCertList');if(!out)return;
+   if(!(typeof sb!=='undefined'&&sb&&authUser)){out.textContent=T('قاعدة البيانات غير متصلة.','Database is not connected.');return}
+   try{const r=await sb.from('certificates').select('*').eq('user_id',authUser.id);if(r.error)throw r.error;
+     if(!r.data.length){out.textContent=T('لا توجد شهادات مسجلة في حسابك حتى الآن. الشهادة الداخلية غير مفعلة بعد.','No certificates are recorded in your account yet. The internal certificate is not active yet.');return}
+     out.innerHTML=r.data.map(c=>{const serial=c.certificate_number||c.serial_number||c.verification_code||c.serial||c.number||'';const title=c.title||c.course_title||T('شهادة إتمام','Completion certificate');const link=location.href.split('#')[0].split('?')[0]+'?cert='+encodeURIComponent(serial)+'#academy';const linked='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent(title)+'&organizationName='+encodeURIComponent('QHSSE Professional Support')+'&certUrl='+encodeURIComponent(link)+'&certId='+encodeURIComponent(serial);return '<div><b>'+esc(title)+'</b>'+(serial?' — <span dir="ltr">'+esc(serial)+'</span><div class="course-actions"><button class="btn" onclick="copyVerifyLink(\''+link.replace(/'/g,"\\'")+'\')">'+T('نسخ رابط التحقق','Copy verification link')+'</button><a class="btn gold" target="_blank" rel="noopener" href="'+linked+'">'+T('إضافة إلى LinkedIn','Add to LinkedIn')+'</a></div>':'')+'</div>'}).join('');
+   }catch(e){out.textContent=T('تعذر قراءة الشهادات من قاعدة البيانات حاليًا.','Certificates could not be read from the database right now.')}
+ }
+ window.saveCertificateNames=async function(){
+   const arName=$('certNameAr').value.trim(),enName=$('certNameEn').value.trim(),msg=$('certNameMsg');
+   localStorage.setItem('qhsseCertificateNames',JSON.stringify({ar:arName,en:enName}));
+   if(typeof sb!=='undefined'&&sb&&authUser){try{const r=await sb.auth.updateUser({data:{certificate_name_ar:arName,certificate_name_en:enName}});msg.textContent=r.error?T('حُفظ على هذا الجهاز، وتعذر الحفظ في الحساب حاليًا.','Saved on this device; account saving is unavailable right now.'):T('حُفظ اسم الشهادة في حسابك.','Certificate name saved to your account.')}catch(e){msg.textContent=T('حُفظ على هذا الجهاز، وتعذر الحفظ في الحساب حاليًا.','Saved on this device; account saving is unavailable right now.')}}
+   else msg.textContent=T('حُفظ على هذا الجهاز.','Saved on this device.');
+ };
+ function renderAll(){annotateCards();renderToolbar();renderDetails();renderChecks();renderVerify();renderStudentExtra()}
+ const oldToggle=window.toggleLang;window.toggleLang=function(){oldToggle();setTimeout(renderAll,0)};
+ const oldDash=window.renderDashboard;window.renderDashboard=function(){oldDash();setTimeout(renderStudentExtra,0)};
+ const oldOpen=window.openCourseDetails;window.openCourseDetails=function(kind,title){oldOpen(kind,title);setTimeout(renderDetails,0)};
+ document.addEventListener('DOMContentLoaded',()=>setTimeout(renderAll,0));setTimeout(renderAll,300);
+ if(new URLSearchParams(location.search).get('cert')||/verify=/.test(location.hash))setTimeout(()=>{renderVerify();$('certVerify')?.scrollIntoView();verifyCertificate()},700);
+})();
+</script></body></html>';
  if(f==='Excel')saveBlob(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),base+'.xls');
  else saveBlob(new Blob(['\ufeff'+html],{type:'application/msword'}),base+'.doc');
 }
