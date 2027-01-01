@@ -5,7 +5,7 @@ Professional Arabic/English QHSSE training platform by Eng. KUSAI NAJJAR.
 - 11 available courses, 132 ordered YouTube video lessons
 - Olive Oil Pressing & Pomace course in preparation
 - 19 sectors, 8 starter templates, 8 ebooks on Gumroad
-- Lessons are free videos only; no certificates are available at all currently — soon, only after licensing
+- Lessons are free videos only
 - Platform: https://engkusainj-a11y.github.io/qhsse-platform/
 - English: https://engkusainj-a11y.github.io/qhsse-platform/?lang=en
 - YouTube: https://www.youtube.com/@Eng.kusainajjar94QHSSE
