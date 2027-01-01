@@ -134,3 +134,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* Remove services not actually offered. */
 (function(){function clean(){var s=document.getElementById('certificate-verify');if(s)s.remove();document.querySelectorAll('a[href="#certificate-verify"]').forEach(function(a){a.remove()});document.querySelectorAll('article,section,div,p,li').forEach(function(e){var t=e.textContent||'';if(e.children.length===0&&/VR \/ AR|AI CCTV|كاميرات ذكية للسلامة|تدريب محاكاة/.test(t))e.remove()})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();setTimeout(clean,800);setTimeout(clean,2000)})();
+
+(function(){function clean(){document.querySelectorAll('h2,h3').forEach(function(h){if(/التحقق من شهادة|التحقق من الشهادة|certificate verification/i.test(h.textContent||'')){var p=h.closest('article,section,div');if(p)p.remove();else h.remove()}})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);else clean();setTimeout(clean,800);setTimeout(clean,2500)})();
