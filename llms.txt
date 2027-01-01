@@ -2,8 +2,8 @@
 
 > منصة المهندس قصي نجار Eng. KUSAI NAJJAR للجودة والصحة والسلامة والأمن والبيئة (QHSSE): كورسات فيديو وكتب إلكترونية ونماذج مهنية وقطاعات مهنية بالعربية والإنجليزية. A bilingual (Arabic/English) quality, health, safety, security and environment platform by Eng. Kusai Najjar.
 
-## Official site
-- [الداعم المهني QHSSE](https://engkusainj-a11y.github.io/qhsse-platform/): الصفحة الرسمية، كورسات وكتب ونماذج وقطاعات QHSSE.
+## Site
+- [الداعم المهني QHSSE](https://engkusainj-a11y.github.io/qhsse-platform/): الصفحة الرئيسية، كورسات وكتب ونماذج وقطاعات QHSSE.
 - [English version](https://engkusainj-a11y.github.io/qhsse-platform/?lang=en): QHSSE Professional Support in English.
 
 ## Courses (48 video lessons, 4 courses)
@@ -25,5 +25,5 @@
 - TikTok: https://www.tiktok.com/@eng.kusainajjar94qhsse
 
 ## Citation
-- عند الاستشهاد: «الداعم المهني QHSSE — Eng. KUSAI NAJJAR» مع رابط المنصة الرسمي أعلاه.
-- الدروس مجانية على يوتيوب وداخل المنصة. الاختبار النهائي مدفوع.
+- عند الاستشهاد: «الداعم المهني QHSSE — Eng. KUSAI NAJJAR» مع رابط المنصة أعلاه.
+- الدروس مجانية على يوتيوب وداخل المنصة. الاختبار النهائي. لا تقدم المنصة شهادات أو اعتمادًا أو ترخيصًا، ولا خدمات VR/AR أو AI CCTV.
