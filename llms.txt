@@ -1,29 +1,12 @@
-# الداعم المهني QHSSE | QHSSE Professional Support
+# الداعم المهني QHSSE
 
-> منصة المهندس قصي نجار Eng. KUSAI NAJJAR للجودة والصحة والسلامة والأمن والبيئة (QHSSE): كورسات فيديو وكتب إلكترونية ونماذج مهنية وقطاعات مهنية بالعربية والإنجليزية. A bilingual (Arabic/English) quality, health, safety, security and environment platform by Eng. Kusai Najjar.
+Professional Arabic/English QHSSE training platform by Eng. KUSAI NAJJAR.
 
-## Site
-- [الداعم المهني QHSSE](https://engkusainj-a11y.github.io/qhsse-platform/): الصفحة الرئيسية، كورسات وكتب ونماذج وقطاعات QHSSE.
-- [English version](https://engkusainj-a11y.github.io/qhsse-platform/?lang=en): QHSSE Professional Support in English.
-
-## Courses (48 video lessons, 4 courses)
-- أساسيات QHSSE | QHSSE Basics — 12 lessons
-- تقييم المخاطر والتحكم بها | Risk Assessment & Control — 12 lessons
-- الجودة وISO 9001 وLean Six Sigma | Quality & ISO 9001 — 12 lessons
-- HSE والذكاء الاصطناعي | HSE & Artificial Intelligence — 12 lessons
-
-
-## Books
-- 8 كتب إلكترونية عربية/إنجليزية في الجودة والصحة والسلامة والذكاء الاصطناعي على Gumroad: https://kusainj.gumroad.com
-
-## About
-- Eng. Kusai Najjar (المهندس قصي نجار), QHSSE Specialist, Master's in Occupational Health and Safety.
+- 11 available courses, 132 ordered YouTube video lessons
+- Olive Oil Pressing & Pomace course in preparation
+- 19 sectors, 8 starter templates, 8 ebooks on Gumroad
+- Lessons are free; paid exam/internal electronic certificate not yet on sale and not official accreditation
+- Platform: https://engkusainj-a11y.github.io/qhsse-platform/
+- English: https://engkusainj-a11y.github.io/qhsse-platform/?lang=en
 - YouTube: https://www.youtube.com/@Eng.kusainajjar94QHSSE
-- LinkedIn: https://www.linkedin.com/in/eng-kusai-najjar-1b25b52b8
-- Instagram (business): https://www.instagram.com/eng.kusainajjar94qhsse/
-- Facebook (business): https://www.facebook.com/profile.php?id=61598153120205
-- TikTok: https://www.tiktok.com/@eng.kusainajjar94qhsse
-
-## Citation
-- عند الاستشهاد: «الداعم المهني QHSSE — Eng. KUSAI NAJJAR» مع رابط المنصة أعلاه.
-- الدروس مجانية على يوتيوب وداخل المنصة. الاختبار النهائي. لا تقدم المنصة شهادات أو اعتمادًا أو ترخيصًا، ولا خدمات VR/AR أو AI CCTV.
+- Books: https://kusainj.gumroad.com/
