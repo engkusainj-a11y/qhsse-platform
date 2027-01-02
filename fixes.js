@@ -10,5 +10,5 @@ function consult(){if(document.getElementById('consultations'))return;var faq=[]
 function certs(){[].slice.call(document.querySelectorAll('h2,h3')).forEach(function(h){if(h.textContent.indexOf('التحقق من شهادة')>-1){h.style.display='none';var ci=document.getElementById('certSerial');if(ci){ci.style.display='none';if(ci.nextElementSibling)ci.nextElementSibling.style.display='none';}}});[].slice.call(document.querySelectorAll('p,li,summary,details')).forEach(function(n){var t=n.textContent;if(/شهادة إلكترونية|شهادة مدفوعة|اختبار\+شهادة|قيد التفعيل|الشهادات: التصميم/.test(t)&&t.indexOf('لا تُمنح')<0&&n.children.length<3)n.textContent='لا تُمنح شهادات حاليًا، ولا توجد اختبارات مفعلة أو شهادات للبيع، ولا اعتماد أو ترخيص رسمي.';});}
 function apply(){walk(document.body);olive();consult();certs();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
-setInterval(apply,1500);
+setTimeout(apply,2500);setTimeout(apply,5000);
 })();
