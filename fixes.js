@@ -19,3 +19,123 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
 setInterval(function(){[].slice.call(document.querySelectorAll('h4')).forEach(function(h){if(h.textContent.indexOf('تحقق سريع')>-1&&h.parentElement&&h.parentElement.textContent.length<600)h.parentElement.style.display='none';if(h.textContent.indexOf('شروط الحصول على الشهادة')>-1)h.textContent='سياسة الشهادات والاختبارات';});},1000);
 setInterval(function(){[].slice.call(document.querySelectorAll('button')).forEach(function(b){if(b.textContent.trim()==='تحقق')b.style.display='none';});[].slice.call(document.querySelectorAll('details')).forEach(function(d){var s=d.querySelector('summary');if(s&&!s.textContent.trim())d.style.display='none';});},1000);
 setInterval(function(){[].slice.call(document.querySelectorAll('details')).forEach(function(d){if(d.textContent.indexOf('لا تُمنح شهادات')>-1){var s=d.querySelector('summary');if(s)s.textContent='سياسة الشهادات والاختبارات';d.style.display='';}});},1000);
+
+/* QHSSE upgrade 2027-01-02: learning paths, continue learning, goal picker, links hub, accessibility */
+(function(){
+'use strict';
+function qxInit(){
+try{
+if(document.getElementById('qx-learning-paths'))return;
+var LS={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+var style=document.createElement('style');style.id='qx-style';
+style.textContent=[
+'.qx-section{padding:56px 20px;background:linear-gradient(180deg,#07172e,#04101f);color:#eef4fb;font-family:inherit}',
+'.qx-wrap{max-width:1180px;margin:auto}',
+'.qx-section h2{font-size:clamp(26px,4vw,40px);margin:0 0 10px;color:#fff}.qx-section h2 span{color:#d4af37}',
+'.qx-intro{color:#b9c9dc;line-height:1.9;max-width:820px}',
+'.qx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}',
+'.qx-card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(0,0,0,.25)}',
+'.qx-card h3{margin:0 0 8px;color:#fff;font-size:21px}.qx-card p{color:#c4d3e6;line-height:1.8}',
+'.qx-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.qx-chip{border:1px solid rgba(212,175,55,.55);color:#f3d98b;border-radius:999px;padding:4px 12px;font-size:13px}',
+'.qx-btn{display:inline-block;background:#d4af37;color:#07172e!important;font-weight:700;border:0;border-radius:12px;padding:11px 20px;text-decoration:none;cursor:pointer;font-size:16px}',
+'.qx-btn:hover{filter:brightness(1.08)}.qx-btn:focus-visible,.qx-goal:focus-visible,.qx-a11y button:focus-visible{outline:3px solid #7dd3fc;outline-offset:2px}',
+'.qx-goals{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.qx-goal{background:transparent;color:#eef4fb;border:1px solid #d4af37;border-radius:999px;padding:11px 20px;cursor:pointer;font-size:16px}',
+'.qx-goal[aria-pressed="true"]{background:#d4af37;color:#07172e;font-weight:700}',
+'.qx-rec{margin-top:18px;background:rgba(212,175,55,.12);border-inline-start:4px solid #d4af37;border-radius:12px;padding:16px 20px;line-height:1.9;color:#f5ecd2}',
+'.qx-links a{display:block;text-decoration:none}.qx-links .qx-card{transition:transform .2s}.qx-links a:hover .qx-card{transform:translateY(-3px)}',
+'.qx-continue{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}',
+'.qx-streak{font-size:19px;color:#f3d98b;font-weight:700}',
+'.qx-a11y{position:fixed;inset-inline-start:14px;bottom:86px;z-index:9998;display:flex;flex-direction:column;gap:8px}',
+'.qx-a11y button{width:46px;height:46px;border-radius:50%;border:1px solid #d4af37;background:#07172e;color:#fff;cursor:pointer;font-size:17px;box-shadow:0 8px 20px rgba(0,0,0,.35)}',
+'.qx-top{position:fixed;inset-inline-start:14px;bottom:20px;z-index:9998;width:46px;height:46px;border-radius:50%;border:0;background:#d4af37;color:#07172e;font-size:22px;cursor:pointer;display:none;box-shadow:0 8px 20px rgba(0,0,0,.35)}',
+'.qx-install{position:fixed;inset-inline-end:14px;bottom:20px;z-index:9998;display:none}',
+'html.qx-contrast body{background:#000!important;color:#fff!important}html.qx-contrast .qx-section{background:#000}html.qx-contrast .qx-card{background:#111;border-color:#fff}html.qx-contrast .qx-card p,html.qx-contrast .qx-intro{color:#fff}',
+'@media(max-width:640px){.qx-section{padding:40px 14px}.qx-a11y{bottom:76px}}'
+].join('');
+document.head.appendChild(style);
+
+/* accessibility prefs */
+var prefs=LS.get('qx-a11y',{font:100,contrast:false});
+function applyPrefs(){try{document.documentElement.style.fontSize=prefs.font+'%';document.documentElement.classList.toggle('qx-contrast',!!prefs.contrast);LS.set('qx-a11y',prefs);}catch(e){}}
+applyPrefs();
+var a11y=document.createElement('div');a11y.className='qx-a11y';a11y.setAttribute('role','toolbar');a11y.setAttribute('aria-label','إمكانية الوصول Accessibility');
+a11y.innerHTML='<button type="button" data-qx="font-plus" aria-label="تكبير الخط">A+</button><button type="button" data-qx="font-minus" aria-label="تصغير الخط">A−</button><button type="button" data-qx="contrast" aria-label="تباين عالٍ" aria-pressed="'+(!!prefs.contrast)+'">◐</button>';
+a11y.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-qx');
+if(a==='font-plus')prefs.font=Math.min(140,prefs.font+10);
+if(a==='font-minus')prefs.font=Math.max(80,prefs.font-10);
+if(a==='contrast'){prefs.contrast=!prefs.contrast;b.setAttribute('aria-pressed',String(!!prefs.contrast));}
+applyPrefs();});
+document.body.appendChild(a11y);
+
+/* back to top + PWA install */
+var topBtn=document.createElement('button');topBtn.type='button';topBtn.className='qx-top';topBtn.textContent='↑';topBtn.setAttribute('aria-label','العودة للأعلى');
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+document.body.appendChild(topBtn);
+window.addEventListener('scroll',function(){topBtn.style.display=(window.scrollY>600?'block':'none');},{passive:true});
+var installBtn=document.createElement('button');installBtn.type='button';installBtn.className='qx-btn qx-install';installBtn.textContent='تثبيت التطبيق | Install App';
+document.body.appendChild(installBtn);
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;installBtn.style.display='block';});
+installBtn.addEventListener('click',function(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;installBtn.style.display='none';});});
+
+/* continue learning + streak */
+var today=new Date().toISOString().slice(0,10);
+var streak=LS.get('qx-streak',{days:0,last:''});
+if(streak.last!==today){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);streak.days=(streak.last===y)?(streak.days||0)+1:1;streak.last=today;LS.set('qx-streak',streak);}
+var last=LS.get('qx-last-visit',null);
+document.addEventListener('click',function(e){try{var a=e.target.closest('a[href]');if(!a)return;var h=a.href||'';
+if(/youtube\.com|youtu\.be/.test(h)||a.closest('#academy')){LS.set('qx-last-visit',{title:(a.textContent||'').trim().slice(0,120)||'درس QHSSE',url:h,at:Date.now()});}}catch(err){}},true);
+
+var paths=[
+{goal:'safety',icon:'🦺',title:'مسار أساسي السلامة',en:'Safety Foundations',level:'أساسي',lessons:'36 درسًا',desc:'ابدأ بأساسيات QHSSE ثم تقييم المخاطر والتحكم بها ثم دليل OSHA، بالترتيب خطوة بخطوة.',links:[['أساسيات QHSSE','PLRtKXzvJNfpk'],['تقييم المخاطر والتحكم','PLXjumyF9QbT0'],['دليل OSHA','PLbxRTSYlNaO8']]},
+{goal:'quality',icon:'🏅',title:'مسار الجودة وISO',en:'Quality & ISO',level:'أساسي إلى احترافي',lessons:'24 درسًا',desc:'الجودة وISO 9001 ولين ستة سيجما مع تقييم المخاطر لبناء نظام إدارة متكامل.',links:[['الجودة وISO 9001','PLU4RU5ozusZI'],['تقييم المخاطر والتحكم','PLXjumyF9QbT0']]},
+{goal:'ai',icon:'🤖',title:'مسار الذكاء الاصطناعي في QHSSE',en:'AI in QHSSE',level:'متقدم',lessons:'24 درسًا',desc:'السلامة والصحة المهنية مع الذكاء الاصطناعي وتطبيقاته العملية في بيئة العمل.',links:[['السلامة والذكاء الاصطناعي','PLcaiNfmuhMDA'],['أساسيات QHSSE','PLRtKXzvJNfpk']]}
+];
+function pathCard(p){var ls=p.links.map(function(l){return '<div class="qx-meta"><a class="qx-btn" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list='+l[1]+'">ابدأ: '+l[0]+'</a></div>';}).join('');
+return '<article class="qx-card" data-qx-goal="'+p.goal+'"><h3>'+p.icon+' '+p.title+'</h3><p>'+p.en+'</p><div class="qx-meta"><span class="qx-chip">المستوى: '+p.level+'</span><span class="qx-chip">'+p.lessons+'</span></div><p>'+p.desc+'</p>'+ls+'</article>';}
+
+var social=[
+['🌐','Platform | QHSSE','المنصة الرسمية','https://engkusainj-a11y.github.io/qhsse-platform/'],
+['▶️','YouTube | QHSSE','الدروس والشورتس','https://youtube.com/@Eng.kusainajjar94QHSE'],
+['💼','LinkedIn | QHSSE','الملف المهني','https://www.linkedin.com/in/eng-kusai-najjar-1b25b52b8/'],
+['📘','Facebook | QHSSE','صفحة QHSSE','https://www.facebook.com/Eng.KusaiNajjar'],
+['📸','Instagram | QHSSE','محتوى بصري قصير','https://www.instagram.com/eng.kusainajjar94qhsse/'],
+['🎵','TikTok | QHSSE','مقاطع سريعة','https://www.tiktok.com/@eng.kusainajjar94qhsse'],
+['📚','Books | QHSSE','الكتب الإلكترونية','https://kusainj.gumroad.com/']
+];
+
+var sec=document.createElement('section');sec.id='qx-learning-paths';sec.className='qx-section';sec.setAttribute('dir','rtl');
+var continueHtml=last&&last.url
+?'<div><h3>أكمل من حيث وقفت | Continue Learning</h3><p>آخر ما زرته: '+String(last.title).replace(/[<>&"]/g,'')+'</p></div><a class="qx-btn" target="_blank" rel="noopener" href="'+String(last.url).replace(/"/g,'')+'">تابع الآن</a>'
+:'<div><h3>أكمل من حيث وقفت | Continue Learning</h3><p>اختر مسارًا وابدأ أول درس، وسنحفظ مكانك هنا تلقائيًا على هذا الجهاز.</p></div><a class="qx-btn" href="#academy">تصفح الأكاديمية</a>';
+sec.innerHTML='<div class="qx-wrap">'
++'<div class="qx-card qx-continue">'+continueHtml+'<div class="qx-streak">🔥 سلسلة التعلم: '+(streak.days||1)+' يوم</div></div>'
++'<h2 style="margin-top:44px">مسارات <span>التعلم</span> | Learning Paths</h2>'
++'<p class="qx-intro">مسارات مرتبة من الأساسيات إلى الاحتراف، كل مسار يجمع سلاسل يوتيوب الرسمية بالترتيب الصحيح حتى لا تضيع بين الدروس.</p>'
++'<h3 style="color:#fff;margin-top:28px">ما هدفك؟ اختر وسنرشح لك المسار</h3>'
++'<div class="qx-goals" role="group" aria-label="اختيار الهدف">'
++'<button type="button" class="qx-goal" data-qx-rec="safety" aria-pressed="false">🦺 سلامة موقع</button>'
++'<button type="button" class="qx-goal" data-qx-rec="quality" aria-pressed="false">🏅 جودة وISO</button>'
++'<button type="button" class="qx-goal" data-qx-rec="ai" aria-pressed="false">🤖 ذكاء اصطناعي</button></div>'
++'<div class="qx-rec" id="qx-rec" hidden></div>'
++'<div class="qx-grid">'+paths.map(pathCard).join('')+'</div>'
++'<p class="qx-intro" style="margin-top:18px">محتوى أصلي من إعداد Eng. KUSAI NAJJAR | QHSSE لأغراض التعلم والتطوير المهني. متابعة التقدم داخل المنصة داخلية، ولا تعني شهادة رسمية أو اعتمادًا أو ترخيصًا من أي جهة.</p>'
++'<h2 style="margin-top:52px">تابعنا <span>في كل مكان</span> | Follow QHSSE</h2>'
++'<div class="qx-grid qx-links">'+social.map(function(s){return '<a target="_blank" rel="noopener" href="'+s[3]+'"><article class="qx-card"><h3>'+s[0]+' '+s[1]+'</h3><p>'+s[2]+'</p></article></a>';}).join('')+'</div>'
++'</div>';
+
+var academy=document.getElementById('academy');
+if(academy&&academy.parentNode)academy.parentNode.insertBefore(sec,academy.nextSibling);
+else document.body.appendChild(sec);
+
+var recs={safety:'نرشح لك <b>مسار أساسي السلامة</b>: ابدأ بأساسيات QHSSE ثم تقييم المخاطر ثم OSHA.',
+quality:'نرشح لك <b>مسار الجودة وISO</b>: ابدأ بالجودة وISO 9001 ثم أضف تقييم المخاطر.',
+ai:'نرشح لك <b>مسار الذكاء الاصطناعي في QHSSE</b>: ابدأ بسلسلة السلامة والذكاء الاصطناعي.'};
+sec.addEventListener('click',function(e){var b=e.target.closest('[data-qx-rec]');if(!b)return;var g=b.getAttribute('data-qx-rec');
+[].forEach.call(sec.querySelectorAll('[data-qx-rec]'),function(x){x.setAttribute('aria-pressed',String(x===b));});
+var r=document.getElementById('qx-rec');if(r){r.innerHTML=recs[g]||'';r.hidden=false;}
+var card=sec.querySelector('[data-qx-goal="'+g+'"]');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});});
+}catch(err){try{console.warn('QHSSE upgrade skipped',err);}catch(e){}}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',qxInit);else qxInit();
+})();
